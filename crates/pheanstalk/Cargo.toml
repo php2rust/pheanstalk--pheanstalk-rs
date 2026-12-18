@@ -1,0 +1,27 @@
+[package]
+name = "pheanstalk"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+autotests = false
+description = "Port of pda/pheanstalk: the beanstalkd client, its commands, values and socket implementations"
+
+[dependencies]
+regex = { version = "1.13.2", default-features = false, features = ["std", "perf"] }
+socket2 = { version = "0.6.5", features = ["all"] }
+
+[dev-dependencies]
+rstest = { version = "0.26.1", default-features = false }
+
+# testSignalsWillNotThrowException: pcntl_signal() and pcntl_alarm().
+[target.'cfg(unix)'.dev-dependencies]
+nix = { version = "0.32.0", default-features = false, features = ["signal"] }
+signal-hook = { version = "0.4.6", default-features = false }
+
+[[test]]
+name = "main"
+path = "tests/main.rs"
+
+[lints]
+workspace = true
