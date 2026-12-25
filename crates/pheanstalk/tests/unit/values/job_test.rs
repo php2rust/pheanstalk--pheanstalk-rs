@@ -2,7 +2,7 @@
 //!
 //! Upstream: pda/pheanstalk tests/Unit/Values/JobTest.php
 
-use pheanstalk::{Job, JobId, JobIdInterface};
+use php2rs_pheanstalk_pheanstalk::{Job, JobId, JobIdInterface};
 
 #[test]
 fn testConstructor() {

@@ -13,7 +13,7 @@ use std::sync::{Mutex, MutexGuard};
 use std::time::Duration;
 use std::{env, thread};
 
-use pheanstalk::{
+use php2rs_pheanstalk_pheanstalk::{
     DEFAULT_DELAY, DEFAULT_PRIORITY, DEFAULT_TTR, Error, JobIdInterface, JobState, Pheanstalk,
     PheanstalkManagerInterface, PheanstalkPublisherInterface, PheanstalkSubscriberInterface,
     TubeName,

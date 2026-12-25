@@ -2,10 +2,10 @@
 //!
 //! Upstream: pda/pheanstalk tests/Unit/Command/PeekJobCommandTest.php tests/Unit/Command/CommandTestBase.php tests/Unit/Command/JobCommandTestBase.php
 
-use pheanstalk::command::PeekJobCommand;
-use pheanstalk::contract::Interpret;
-use pheanstalk::values::response::{RawResponse, ResponseType};
-use pheanstalk::{JobId, JobIdInterface};
+use php2rs_pheanstalk_pheanstalk::command::PeekJobCommand;
+use php2rs_pheanstalk_pheanstalk::contract::Interpret;
+use php2rs_pheanstalk_pheanstalk::values::response::{RawResponse, ResponseType};
+use php2rs_pheanstalk_pheanstalk::{JobId, JobIdInterface};
 use rstest::rstest;
 
 use super::{command_test_base, job_command_test_base};

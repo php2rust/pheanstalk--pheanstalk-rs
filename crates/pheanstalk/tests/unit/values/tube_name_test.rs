@@ -2,7 +2,7 @@
 //!
 //! Upstream: pda/pheanstalk tests/Unit/Values/TubeNameTest.php
 
-use pheanstalk::TubeName;
+use php2rs_pheanstalk_pheanstalk::TubeName;
 use rstest::rstest;
 
 #[test]
@@ -40,7 +40,7 @@ fn testDefault() {
 #[case::d0(TubeName::new("abcd"), "abcd")]
 #[case::d1(TubeName::new("a/b/b/c/d"), "a/b/b/c/d")]
 #[case::d2(TubeName::from_int(1123), "1123")]
-fn testName(#[case] tube: pheanstalk::Result<TubeName>, #[case] name: &str) {
+fn testName(#[case] tube: php2rs_pheanstalk_pheanstalk::Result<TubeName>, #[case] name: &str) {
     let tube = tube.unwrap();
     assert_eq!(name, tube.value());
     assert_eq!(name, tube.to_string());

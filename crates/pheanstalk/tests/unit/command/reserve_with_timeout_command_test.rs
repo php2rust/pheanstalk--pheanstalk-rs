@@ -2,10 +2,10 @@
 //!
 //! Upstream: pda/pheanstalk tests/Unit/Command/ReserveWithTimeoutCommandTest.php tests/Unit/Command/CommandTestBase.php
 
-use pheanstalk::command::ReserveWithTimeoutCommand;
-use pheanstalk::contract::Interpret;
-use pheanstalk::values::response::{RawResponse, ResponseType};
-use pheanstalk::{Error, JobIdInterface};
+use php2rs_pheanstalk_pheanstalk::command::ReserveWithTimeoutCommand;
+use php2rs_pheanstalk_pheanstalk::contract::Interpret;
+use php2rs_pheanstalk_pheanstalk::values::response::{RawResponse, ResponseType};
+use php2rs_pheanstalk_pheanstalk::{Error, JobIdInterface};
 use rstest::rstest;
 
 use super::command_test_base;

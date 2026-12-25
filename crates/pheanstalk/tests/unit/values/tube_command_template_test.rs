@@ -2,8 +2,8 @@
 //!
 //! Upstream: pda/pheanstalk tests/Unit/Values/TubeCommandTemplateTest.php
 
-use pheanstalk::TubeName;
-use pheanstalk::values::tube::TubeCommandTemplate;
+use php2rs_pheanstalk_pheanstalk::TubeName;
+use php2rs_pheanstalk_pheanstalk::values::tube::TubeCommandTemplate;
 
 #[test]
 fn testMissingPlaceholder() {

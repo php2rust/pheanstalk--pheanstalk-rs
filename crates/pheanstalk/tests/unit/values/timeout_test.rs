@@ -2,7 +2,7 @@
 //!
 //! Upstream: pda/pheanstalk tests/Unit/Values/TimeoutTest.php
 
-use pheanstalk::Timeout;
+use php2rs_pheanstalk_pheanstalk::Timeout;
 use rstest::rstest;
 
 #[rstest]

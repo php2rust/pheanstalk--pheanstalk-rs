@@ -2,8 +2,8 @@
 //!
 //! Upstream: pda/pheanstalk tests/Unit/Values/JobCommandTemplateTest.php
 
-use pheanstalk::JobId;
-use pheanstalk::values::job::JobCommandTemplate;
+use php2rs_pheanstalk_pheanstalk::JobId;
+use php2rs_pheanstalk_pheanstalk::values::job::JobCommandTemplate;
 
 #[test]
 fn testMissingPlaceholder() {

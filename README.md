@@ -30,12 +30,13 @@ An unofficial Rust port of [pda/pheanstalk](https://github.com/pheanstalk/pheans
 
 The 24 n/a tests are `testSupportedResponseIsTested`, which checks with PHP reflection that each command test class has a `testInterpret<Case>` method.
 
-## Contract notes
+## Crate
 
-- Upstream's exceptions are one `Error` enum: `class()` gives the PHP class, `message()` the message, and `is_pheanstalk_exception()`, `is_client_exception()` and `is_server_exception()` the base classes.
-- The client interfaces take `&self`: the clients of one `Pheanstalk` share its `Connection`, which locks its socket. Upstream's default arguments are the `DEFAULT_*` constants, passed explicitly.
-- `Success` answers of `peekReady()`/`peekDelayed()`/`peekBuried()` and `reserveWithTimeout()` are `None`.
-- A file socket (`StreamSocket`, `FsockopenSocket`) that reaches the end of the stream or times out while reading data fails with `Socket error 0: Unknown error`; upstream's `read()` loops for ever there.
+The crate is `php2rs-pheanstalk-pheanstalk` ([README](crates/pheanstalk/README.md)).
+The old name `pheanstalk` still works: `old-name/` forwards to it.
+[port.md](crates/pheanstalk/docs/port.md) shows what is ported, and
+[differences.md](crates/pheanstalk/docs/differences.md) lists every known
+difference from PHP. Nothing is published on crates.io.
 
 ## Checks
 

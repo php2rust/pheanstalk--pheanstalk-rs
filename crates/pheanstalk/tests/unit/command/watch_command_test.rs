@@ -2,10 +2,10 @@
 //!
 //! Upstream: pda/pheanstalk tests/Unit/Command/WatchCommandTest.php tests/Unit/Command/CommandTestBase.php tests/Unit/Command/TubeCommandTestBase.php
 
-use pheanstalk::TubeName;
-use pheanstalk::command::WatchCommand;
-use pheanstalk::contract::Interpret;
-use pheanstalk::values::response::{RawResponse, ResponseType};
+use php2rs_pheanstalk_pheanstalk::TubeName;
+use php2rs_pheanstalk_pheanstalk::command::WatchCommand;
+use php2rs_pheanstalk_pheanstalk::contract::Interpret;
+use php2rs_pheanstalk_pheanstalk::values::response::{RawResponse, ResponseType};
 use rstest::rstest;
 
 use super::{command_test_base, tube_command_test_base};

@@ -2,7 +2,7 @@
 //!
 //! Upstream: pda/pheanstalk tests/Unit/Values/RawResponseTest.php
 
-use pheanstalk::values::response::{Argument, RawResponse, ResponseType};
+use php2rs_pheanstalk_pheanstalk::values::response::{Argument, RawResponse, ResponseType};
 
 #[test]
 fn testNumericStringsAreCast() {

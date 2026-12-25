@@ -2,8 +2,8 @@
 //!
 //! Upstream: pda/pheanstalk tests/Unit/Values/JobIdTest.php
 
-use pheanstalk::values::job::JobIdValue;
-use pheanstalk::{JobId, JobIdInterface};
+use php2rs_pheanstalk_pheanstalk::values::job::JobIdValue;
+use php2rs_pheanstalk_pheanstalk::{JobId, JobIdInterface};
 use rstest::rstest;
 
 #[rstest]

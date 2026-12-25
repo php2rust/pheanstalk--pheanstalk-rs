@@ -104,6 +104,11 @@ impl FileSocket {
         if let Some(path) = host.strip_prefix(UNIX_PREFIX) {
             return Self::connect_unix(path);
         }
+        // An IPv6 address in brackets: the resolver gets the address.
+        let host = host
+            .strip_prefix('[')
+            .and_then(|host| host.strip_suffix(']'))
+            .unwrap_or(host);
         let addresses = (host, port).to_socket_addrs().map_err(|error| {
             let reason = error.to_string();
             let reason = reason
@@ -119,11 +124,10 @@ impl FileSocket {
             "php_network_getaddresses: getaddrinfo failed: No address found",
         );
         for address in addresses {
-            let connected = if connect_timeout.is_zero() {
-                TcpStream::connect(address)
-            } else {
-                TcpStream::connect_timeout(&address, connect_timeout.to_duration())
-            };
+            // A timeout of 0 still connects when the connection is there at
+            // once; the standard library refuses 0, so it is one microsecond.
+            let timeout = connect_timeout.to_duration().max(Duration::from_micros(1));
+            let connected = TcpStream::connect_timeout(&address, timeout);
             match connected {
                 Ok(stream) => return Ok(Stream::Tcp(stream)),
                 Err(error) if error.kind() == io::ErrorKind::TimedOut => {
@@ -284,7 +288,7 @@ impl StreamSocket {
 }
 
 /// `FsockopenSocket`: `fsockopen($host, $port)` (port -1 for a Unix
-/// socket).
+/// socket). The host can start with `tcp://`, as `fsockopen()` permits.
 #[derive(Debug)]
 pub struct FsockopenSocket(FileSocket);
 
@@ -297,7 +301,11 @@ impl FsockopenSocket {
         read_timeout: Timeout,
     ) -> Result<Self> {
         Ok(Self(FileSocket::new(
-            FileSocket::connect(host, port, connect_timeout)?,
+            FileSocket::connect(
+                host.strip_prefix("tcp://").unwrap_or(host),
+                port,
+                connect_timeout,
+            )?,
             read_timeout,
         )))
     }

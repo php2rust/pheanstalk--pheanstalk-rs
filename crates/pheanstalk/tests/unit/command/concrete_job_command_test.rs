@@ -2,11 +2,11 @@
 //!
 //! Upstream: pda/pheanstalk tests/Unit/Command/ConcreteJobCommandTest.php tests/Unit/Command/CommandTestBase.php tests/Unit/Command/JobCommandTestBase.php
 
-use pheanstalk::command::JobCommand;
-use pheanstalk::contract::{CommandInterface, Interpret};
-use pheanstalk::values::job::JobCommandTemplate;
-use pheanstalk::values::response::{RawResponse, ResponseType, Success};
-use pheanstalk::{Error, JobId, Result};
+use php2rs_pheanstalk_pheanstalk::command::JobCommand;
+use php2rs_pheanstalk_pheanstalk::contract::{CommandInterface, Interpret};
+use php2rs_pheanstalk_pheanstalk::values::job::JobCommandTemplate;
+use php2rs_pheanstalk_pheanstalk::values::response::{RawResponse, ResponseType, Success};
+use php2rs_pheanstalk_pheanstalk::{Error, JobId, Result};
 use rstest::rstest;
 
 use super::{command_test_base, job_command_test_base};
