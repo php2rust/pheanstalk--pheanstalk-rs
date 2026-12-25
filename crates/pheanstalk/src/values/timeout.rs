@@ -60,14 +60,19 @@ impl Timeout {
     }
 
     /// `add()`: the sum, carrying whole seconds out of the microseconds.
+    /// A sum past `PHP_INT_MAX` stays there; upstream's is a `\TypeError`
+    /// (PHP's sum is then a float).
     #[must_use]
     pub const fn add(&self, other: Option<&Self>) -> Self {
         match other {
             None => *self,
             Some(other) => {
-                let micro_seconds = other.micro_seconds + self.micro_seconds;
+                let micro_seconds = other.micro_seconds.saturating_add(self.micro_seconds);
                 Self {
-                    seconds: other.seconds + self.seconds + micro_seconds / 1_000_000,
+                    seconds: other
+                        .seconds
+                        .saturating_add(self.seconds)
+                        .saturating_add(micro_seconds / 1_000_000),
                     micro_seconds: micro_seconds % 1_000_000,
                 }
             }
