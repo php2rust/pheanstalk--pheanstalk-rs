@@ -1,11 +1,18 @@
 [package]
-name = "pheanstalk"
-version = "0.1.0"
+name = "php2rs-pheanstalk-pheanstalk"
+# This crate's own version, then the version of pda/pheanstalk it ports.
+version = "0.1.0+8.0.2"
 edition = "2024"
 license = "MIT"
+# Not published before the owner's decision.
 publish = false
+description = "Port of pda/pheanstalk to Rust, with the behaviour of the PHP package"
+repository = "https://github.com/php2rust/pheanstalk--pheanstalk-rs"
+homepage = "https://www.php2rust.io/"
+readme = "README.md"
+keywords = ["php", "php2rust", "pheanstalk", "beanstalkd"]
+include = ["/src", "/docs", "/README.md", "/LICENSE*"]
 autotests = false
-description = "Port of pda/pheanstalk: the beanstalkd client, its commands, values and socket implementations"
 
 [dependencies]
 regex = { version = "1.13.2", default-features = false, features = ["std", "perf"] }

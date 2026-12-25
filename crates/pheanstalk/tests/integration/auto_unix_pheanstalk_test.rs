@@ -2,7 +2,7 @@
 //!
 //! Upstream: pda/pheanstalk tests/Integration/AutoUnixPheanstalkTest.php tests/Integration/PheanstalkTestBase.php tests/Integration/BugfixConnectionTests.php
 
-use pheanstalk::{DEFAULT_PORT, Pheanstalk, Timeout};
+use php2rs_pheanstalk_pheanstalk::{DEFAULT_PORT, Pheanstalk, Timeout};
 use rstest::rstest;
 
 use super::pheanstalk_test_base::{self as base, set_up};

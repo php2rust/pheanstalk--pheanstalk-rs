@@ -1,0 +1,13 @@
+[package]
+name = "pheanstalk"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "The old name of php2rs-pheanstalk-pheanstalk; use that crate instead"
+
+[dependencies]
+php2rs-pheanstalk-pheanstalk = { path = "../crates/pheanstalk", default-features = false }
+
+[lints]
+workspace = true

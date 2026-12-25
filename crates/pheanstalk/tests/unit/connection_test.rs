@@ -8,10 +8,10 @@ use std::collections::VecDeque;
 use std::sync::Arc;
 use std::sync::Mutex;
 
-use pheanstalk::command::UseCommand;
-use pheanstalk::contract::{SocketFactoryInterface, SocketInterface};
-use pheanstalk::values::response::ResponseType;
-use pheanstalk::{Connection, Error, Result, Timeout, TubeName};
+use php2rs_pheanstalk_pheanstalk::command::UseCommand;
+use php2rs_pheanstalk_pheanstalk::contract::{SocketFactoryInterface, SocketInterface};
+use php2rs_pheanstalk_pheanstalk::values::response::ResponseType;
+use php2rs_pheanstalk_pheanstalk::{Connection, Error, Result, Timeout, TubeName};
 
 /// What the mocked socket was asked and will answer.
 #[derive(Debug, Default)]

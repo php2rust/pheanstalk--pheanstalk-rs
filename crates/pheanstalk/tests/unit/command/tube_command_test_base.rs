@@ -5,8 +5,8 @@
 
 use std::fmt::Debug;
 
-use pheanstalk::contract::Interpret;
-use pheanstalk::values::response::{RawResponse, ResponseType};
+use php2rs_pheanstalk_pheanstalk::contract::Interpret;
+use php2rs_pheanstalk_pheanstalk::values::response::{RawResponse, ResponseType};
 use regex::Regex;
 
 /// `testInterpretNotFound()` of a command that answers `NOT_FOUND`.

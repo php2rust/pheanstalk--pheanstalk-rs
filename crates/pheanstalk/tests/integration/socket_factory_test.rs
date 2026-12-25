@@ -3,8 +3,8 @@
 //!
 //! Upstream: pda/pheanstalk tests/Integration/SocketFactoryTest.php
 
-use pheanstalk::contract::SocketFactoryInterface;
-use pheanstalk::{SocketFactory, SocketImplementation, Timeout};
+use php2rs_pheanstalk_pheanstalk::contract::SocketFactoryInterface;
+use php2rs_pheanstalk_pheanstalk::{SocketFactory, SocketImplementation, Timeout};
 use rstest::rstest;
 
 use super::pheanstalk_test_base::host;
@@ -26,7 +26,7 @@ fn testImplementations(
     };
     let factory = SocketFactory::new(
         &host,
-        pheanstalk::DEFAULT_PORT,
+        php2rs_pheanstalk_pheanstalk::DEFAULT_PORT,
         Some(implementation),
         None,
         None,
@@ -50,7 +50,7 @@ fn testExceptionOnNonExistentHost(
 ) {
     let factory = SocketFactory::new(
         host,
-        pheanstalk::DEFAULT_PORT,
+        php2rs_pheanstalk_pheanstalk::DEFAULT_PORT,
         implementation,
         Some(Timeout::new(0, 500_000).unwrap()),
         None,

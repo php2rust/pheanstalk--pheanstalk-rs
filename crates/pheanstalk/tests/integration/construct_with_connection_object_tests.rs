@@ -3,8 +3,8 @@
 //!
 //! Upstream: pda/pheanstalk tests/Integration/ConstructWithConnectionObjectTests.php
 
-use pheanstalk::command::UseCommand;
-use pheanstalk::{Connection, TubeName};
+use php2rs_pheanstalk_pheanstalk::command::UseCommand;
+use php2rs_pheanstalk_pheanstalk::{Connection, TubeName};
 
 /// `testDispatchCommandAfterDisconnect()`.
 pub fn dispatch_command_after_disconnect(connection: &Connection) {

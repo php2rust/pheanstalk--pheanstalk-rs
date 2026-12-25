@@ -2,9 +2,9 @@
 //!
 //! Upstream: pda/pheanstalk tests/Unit/Command/ListTubeUsedCommandTest.php tests/Unit/Command/CommandTestBase.php
 
-use pheanstalk::command::ListTubeUsedCommand;
-use pheanstalk::contract::Interpret;
-use pheanstalk::values::response::{RawResponse, ResponseType};
+use php2rs_pheanstalk_pheanstalk::command::ListTubeUsedCommand;
+use php2rs_pheanstalk_pheanstalk::contract::Interpret;
+use php2rs_pheanstalk_pheanstalk::values::response::{RawResponse, ResponseType};
 use rstest::rstest;
 
 use super::command_test_base;

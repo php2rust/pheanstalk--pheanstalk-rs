@@ -2,8 +2,10 @@
 //!
 //! Upstream: pda/pheanstalk tests/Integration/FSockOpenUnixPheanstalkTest.php tests/Integration/PheanstalkTestBase.php tests/Integration/BugfixConnectionTests.php
 
-use pheanstalk::connection::SharedConnection;
-use pheanstalk::{Connection, Pheanstalk, SocketFactory, SocketImplementation, Timeout};
+use php2rs_pheanstalk_pheanstalk::connection::SharedConnection;
+use php2rs_pheanstalk_pheanstalk::{
+    Connection, Pheanstalk, SocketFactory, SocketImplementation, Timeout,
+};
 use rstest::rstest;
 
 use super::pheanstalk_test_base::{self as base, set_up};
@@ -14,7 +16,7 @@ fn get_pheanstalk(host: &str) -> Pheanstalk {
     Pheanstalk::new(SharedConnection::new(Connection::new(Box::new(
         SocketFactory::new(
             host,
-            pheanstalk::DEFAULT_PORT,
+            php2rs_pheanstalk_pheanstalk::DEFAULT_PORT,
             Some(SocketImplementation::Fsockopen),
             Some(Timeout::new(1, 0).unwrap()),
             None,

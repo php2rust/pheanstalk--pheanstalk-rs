@@ -5,9 +5,9 @@
 
 use std::fmt::Debug;
 
-use pheanstalk::Error;
-use pheanstalk::contract::Interpret;
-use pheanstalk::values::response::{RawResponse, ResponseType};
+use php2rs_pheanstalk_pheanstalk::Error;
+use php2rs_pheanstalk_pheanstalk::contract::Interpret;
+use php2rs_pheanstalk_pheanstalk::values::response::{RawResponse, ResponseType};
 use regex::Regex;
 
 /// `testInterpretNotFound()`.

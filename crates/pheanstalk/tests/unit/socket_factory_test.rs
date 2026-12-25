@@ -2,7 +2,7 @@
 //!
 //! Upstream: pda/pheanstalk tests/Unit/SocketFactoryTest.php
 
-use pheanstalk::{SocketFactory, SocketImplementation};
+use php2rs_pheanstalk_pheanstalk::{SocketFactory, SocketImplementation};
 
 #[test]
 fn testDetection() {

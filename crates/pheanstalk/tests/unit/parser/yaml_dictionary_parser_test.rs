@@ -2,7 +2,7 @@
 //!
 //! Upstream: pda/pheanstalk tests/Unit/Parser/YamlDictionaryParserTest.php
 
-use pheanstalk::parser::{Dictionary, YamlDictionaryParser, YamlValue};
+use php2rs_pheanstalk_pheanstalk::parser::{Dictionary, YamlDictionaryParser, YamlValue};
 use rstest::rstest;
 
 fn dictionary(entries: &[(&str, YamlValue)]) -> Dictionary {

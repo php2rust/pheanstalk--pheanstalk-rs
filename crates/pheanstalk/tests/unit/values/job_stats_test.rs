@@ -2,8 +2,8 @@
 //!
 //! Upstream: pda/pheanstalk tests/Unit/Values/JobStatsTest.php
 
-use pheanstalk::JobStats;
-use pheanstalk::parser::{Dictionary, YamlValue};
+use php2rs_pheanstalk_pheanstalk::JobStats;
+use php2rs_pheanstalk_pheanstalk::parser::{Dictionary, YamlValue};
 use rstest::rstest;
 
 fn sample() -> Dictionary {

@@ -2,7 +2,7 @@
 //!
 //! Upstream: pda/pheanstalk tests/Integration/Examples/PublisherTest.php
 
-use pheanstalk::{
+use php2rs_pheanstalk_pheanstalk::{
     DEFAULT_DELAY, DEFAULT_PORT, DEFAULT_PRIORITY, DEFAULT_TTR, PheanstalkPublisher,
     PheanstalkPublisherInterface, TubeName,
 };
@@ -16,7 +16,7 @@ fn testPublishJob() {
     };
     // The server is shared with the other classes.
     let _subject = set_up(
-        |host| pheanstalk::Pheanstalk::create(host, DEFAULT_PORT, None, None),
+        |host| php2rs_pheanstalk_pheanstalk::Pheanstalk::create(host, DEFAULT_PORT, None, None),
         false,
     );
     let pheanstalk = PheanstalkPublisher::create(&server_host, DEFAULT_PORT, None, None);

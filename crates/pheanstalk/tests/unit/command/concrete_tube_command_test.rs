@@ -2,11 +2,11 @@
 //!
 //! Upstream: pda/pheanstalk tests/Unit/Command/ConcreteTubeCommandTest.php tests/Unit/Command/CommandTestBase.php tests/Unit/Command/TubeCommandTestBase.php
 
-use pheanstalk::command::TubeCommand;
-use pheanstalk::contract::{CommandInterface, Interpret};
-use pheanstalk::values::response::{RawResponse, ResponseType, Success};
-use pheanstalk::values::tube::TubeCommandTemplate;
-use pheanstalk::{Error, Result, TubeName};
+use php2rs_pheanstalk_pheanstalk::command::TubeCommand;
+use php2rs_pheanstalk_pheanstalk::contract::{CommandInterface, Interpret};
+use php2rs_pheanstalk_pheanstalk::values::response::{RawResponse, ResponseType, Success};
+use php2rs_pheanstalk_pheanstalk::values::tube::TubeCommandTemplate;
+use php2rs_pheanstalk_pheanstalk::{Error, Result, TubeName};
 use rstest::rstest;
 
 use super::{command_test_base, tube_command_test_base};

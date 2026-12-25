@@ -2,7 +2,7 @@
 //!
 //! Upstream: pda/pheanstalk tests/Unit/Exception/TubeNotFoundExceptionTest.php
 
-use pheanstalk::{Error, TubeName};
+use php2rs_pheanstalk_pheanstalk::{Error, TubeName};
 use rstest::rstest;
 
 #[rstest]

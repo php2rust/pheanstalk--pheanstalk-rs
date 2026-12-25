@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/*"]
+members = ["crates/*", "old-name"]
 resolver = "3"
 
 # Lints for every member (`[lints] workspace = true`), the same rule set as

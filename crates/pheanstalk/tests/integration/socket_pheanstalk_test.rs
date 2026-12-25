@@ -4,9 +4,11 @@
 
 use std::time::Instant;
 
-use pheanstalk::connection::SharedConnection;
-use pheanstalk::contract::SocketFactoryInterface;
-use pheanstalk::{Connection, Pheanstalk, SocketFactory, SocketImplementation, Timeout};
+use php2rs_pheanstalk_pheanstalk::connection::SharedConnection;
+use php2rs_pheanstalk_pheanstalk::contract::SocketFactoryInterface;
+use php2rs_pheanstalk_pheanstalk::{
+    Connection, Pheanstalk, SocketFactory, SocketImplementation, Timeout,
+};
 use rstest::rstest;
 
 use super::construct_with_connection_object_tests;

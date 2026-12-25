@@ -2,7 +2,7 @@
 //!
 //! Upstream: pda/pheanstalk tests/Unit/Parser/YamlListParserTest.php
 
-use pheanstalk::parser::YamlListParser;
+use php2rs_pheanstalk_pheanstalk::parser::YamlListParser;
 use rstest::rstest;
 
 #[rstest]

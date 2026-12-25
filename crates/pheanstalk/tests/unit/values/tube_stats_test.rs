@@ -2,8 +2,8 @@
 //!
 //! Upstream: pda/pheanstalk tests/Unit/Values/TubeStatsTest.php
 
-use pheanstalk::TubeStats;
-use pheanstalk::parser::{Dictionary, YamlValue};
+use php2rs_pheanstalk_pheanstalk::TubeStats;
+use php2rs_pheanstalk_pheanstalk::parser::{Dictionary, YamlValue};
 use rstest::rstest;
 
 fn sample() -> Dictionary {
