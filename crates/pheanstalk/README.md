@@ -10,6 +10,10 @@ An unofficial Rust port of
 [pda/pheanstalk](https://github.com/pheanstalk/pheanstalk) 8.0.2, the PHP
 client of the [beanstalkd](https://beanstalkd.github.io/) work queue.
 
+[Documentation](https://docs.rs/php2rs-pheanstalk-pheanstalk) ·
+[Source](https://github.com/php2rust/pheanstalk--pheanstalk-rs/tree/main/crates/pheanstalk) ·
+[Original PHP package](https://github.com/pheanstalk/pheanstalk)
+
 - [What is ported, with an example](docs/port.md)
 - [The differences from PHP](docs/differences.md)
 

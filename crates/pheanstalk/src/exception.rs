@@ -30,30 +30,41 @@ pub enum Error {
     Exception(String),
     /// `Pheanstalk\Exception\ClientException` itself, with a message.
     Client(String),
-    /// `Pheanstalk\Exception\ConnectionException`: a socket error.
+    /// `Pheanstalk\Exception\ConnectionException`: a socket error, also a
+    /// timeout. The connection is closed. The next command opens a new one,
+    /// which uses and watches only the tube `default`: select the tubes
+    /// again.
     Connection {
         /// The error number (`errno`), 0 when unknown.
         code: i64,
         /// The error text.
         text: String,
     },
-    /// `DeadlineSoonException`.
+    /// `DeadlineSoonException`: a job that this connection reserved has less
+    /// than one second left, so the server does not give another job.
     DeadlineSoon,
-    /// `ExpectedCrlfException`.
+    /// `ExpectedCrlfException`: the data of a job did not end as the protocol
+    /// demands.
     ExpectedCrlf,
-    /// `JobBuriedException`, with its public `jobId`.
+    /// `JobBuriedException`, with its public `jobId`: the server had no
+    /// memory to put the new job into the queue, and buried it.
     JobBuried(JobId),
-    /// `JobNotFoundException`.
+    /// `JobNotFoundException`: there is no such job, or its state or its
+    /// owner does not permit the command.
     JobNotFound,
-    /// `JobTooBigException`.
+    /// `JobTooBigException`: the data of the job is larger than the limit of
+    /// the server
+    /// ([`ServerStats::max_job_size`](crate::ServerStats::max_job_size)).
     JobTooBig,
     /// `MalformedResponseException`, with one of its static messages.
     MalformedResponse(&'static str),
-    /// `NoImplementationException`.
+    /// `NoImplementationException`: PHP has no function to open a socket.
+    /// This port never gives it.
     NoImplementation,
-    /// `NotIgnoredException`.
+    /// `NotIgnoredException`: the only tube that the connection watches
+    /// cannot be ignored.
     NotIgnored,
-    /// `TimedOutException`.
+    /// `TimedOutException`: no job came in time.
     TimedOut,
     /// `TubeNotFoundException`: its public `tube` and its message.
     TubeNotFound {
@@ -68,13 +79,15 @@ pub enum Error {
     Server(String),
     /// `ServerBadFormatException`, for a command line.
     ServerBadFormat(String),
-    /// `ServerDrainingException`.
+    /// `ServerDrainingException`: the server is in drain mode and accepts no
+    /// new jobs.
     ServerDraining,
-    /// `ServerInternalErrorException`.
+    /// `ServerInternalErrorException`: an error inside the server.
     ServerInternalError,
-    /// `ServerOutOfMemoryException`.
+    /// `ServerOutOfMemoryException`: the server has no memory for the job.
     ServerOutOfMemory,
-    /// `ServerUnknownCommandException`.
+    /// `ServerUnknownCommandException`: the server does not know the command;
+    /// it can be an old version.
     ServerUnknownCommand,
     /// PHP's `\InvalidArgumentException`.
     InvalidArgument(String),

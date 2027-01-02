@@ -6,13 +6,15 @@ use crate::exception::{Error, Result};
 use crate::parser::{Dictionary, YamlValue};
 use crate::values::job::type_error;
 
-/// `ServerStats`.
+/// `ServerStats`: the answer of `stats`. Each `cmd_*` field is the number of
+/// those commands since the server started.
 #[derive(Clone, Debug, PartialEq)]
 #[expect(
     missing_docs,
-    reason = "the fields are upstream's public properties, named alike"
+    reason = "a field without a comment has a clear name, that of upstream's property"
 )]
 pub struct ServerStats {
+    /// Ready jobs with a priority below 1024.
     pub current_jobs_urgent: i64,
     pub current_jobs_ready: i64,
     pub current_jobs_reserved: i64,
@@ -39,30 +41,46 @@ pub struct ServerStats {
     pub cmd_list_tube_used: i64,
     pub cmd_list_tubes_watched: i64,
     pub cmd_pause_tube: i64,
+    /// How many times a worker did not finish a job in time.
     pub job_timeouts: i64,
+    /// Jobs created since the server started.
     pub total_jobs: i64,
+    /// The largest permitted size of the data of a job, in bytes.
     pub max_job_size: i64,
     pub current_tubes: i64,
     pub current_connections: i64,
+    /// Open connections that sent a `put` command.
     pub current_producers: i64,
+    /// Open connections that sent a `reserve` command.
     pub current_workers: i64,
+    /// Connections that wait for a job in a `reserve` command.
     pub current_waiting: i64,
     pub total_connections: i64,
     pub pid: i64,
     pub version: String,
+    /// User CPU time of the server process, in seconds.
     pub rusage_utime: f64,
+    /// System CPU time of the server process, in seconds.
     pub rusage_stime: f64,
+    /// The index of the oldest binlog file that the current jobs need.
     pub binlog_oldest_index: i64,
+    /// The index of the binlog file in use; 0 without a binlog.
     pub binlog_current_index: i64,
+    /// The size in bytes at which the server starts a new binlog file.
     pub binlog_max_size: i64,
     pub binlog_records_written: i64,
+    /// Whether the server is in drain mode, in which it accepts no new jobs.
     pub draining: bool,
+    /// A random id that the server makes each time it starts.
     pub id: String,
     pub hostname: String,
     pub os: String,
+    /// The architecture of the machine.
     pub platform: String,
     pub cmd_touch: i64,
+    /// Seconds since the server started.
     pub uptime: i64,
+    /// Records written again when the server made the binlog smaller.
     pub binlog_records_migrated: i64,
 }
 
