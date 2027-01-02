@@ -111,13 +111,13 @@ impl JobIdInterface for Job {
 /// The `JobState` enum.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum JobState {
-    /// `delayed`.
+    /// `delayed`: waits for its delay to end.
     Delayed,
-    /// `ready`.
+    /// `ready`: a worker can reserve it.
     Ready,
-    /// `buried`.
+    /// `buried`: put aside until it is kicked.
     Buried,
-    /// `reserved`.
+    /// `reserved`: a worker has it.
     Reserved,
 }
 
@@ -157,19 +157,28 @@ impl JobState {
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[expect(
     missing_docs,
-    reason = "the fields are upstream's public properties, named alike"
+    reason = "a field without a comment has a clear name, that of upstream's property"
 )]
 pub struct JobStats {
     pub id: JobId,
     pub tube: TubeName,
     pub state: JobState,
+    /// `pri`: 0 is the most urgent.
     pub priority: i64,
+    /// Seconds since the job was put.
     pub age: i64,
+    /// Seconds before the job goes into the ready queue.
     pub delay: i64,
+    /// `ttr`: the seconds a worker has for the job.
     pub time_to_release: i64,
+    /// Seconds until the server makes the job ready. Only for a reserved or
+    /// delayed job.
     pub time_left: i64,
+    /// The number of the oldest binlog file that has the job; 0 without a
+    /// binlog.
     pub file: i64,
     pub reserves: i64,
+    /// How many times a worker did not finish the job in time.
     pub timeouts: i64,
     pub releases: i64,
     pub buries: i64,

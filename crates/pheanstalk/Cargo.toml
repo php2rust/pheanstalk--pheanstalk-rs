@@ -3,14 +3,16 @@ name = "php2rs-pheanstalk-pheanstalk"
 # This crate's own version, then the version of pda/pheanstalk it ports.
 version = "0.1.0+8.0.2"
 edition = "2024"
+rust-version = "1.100"
 license = "MIT"
 # Not published before the owner's decision.
 publish = false
-description = "Port of pda/pheanstalk to Rust, with the behaviour of the PHP package"
+description = "Unofficial Rust port of pda/pheanstalk, the PHP client of the beanstalkd work queue. Part of https://php2rust.io. Source: https://github.com/php2rust/pheanstalk--pheanstalk-rs. Original: https://github.com/pheanstalk/pheanstalk"
 repository = "https://github.com/php2rust/pheanstalk--pheanstalk-rs"
 homepage = "https://www.php2rust.io/"
 readme = "README.md"
 keywords = ["php", "php2rust", "pheanstalk", "beanstalkd"]
+categories = ["network-programming"]
 include = ["/src", "/docs", "/README.md", "/LICENSE*"]
 autotests = false
 

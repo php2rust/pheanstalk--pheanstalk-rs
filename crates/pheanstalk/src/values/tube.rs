@@ -116,22 +116,29 @@ impl<'a> IntoIterator for &'a TubeList {
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[expect(
     missing_docs,
-    reason = "the fields are upstream's public properties, named alike"
+    reason = "a field without a comment has a clear name, that of upstream's property"
 )]
 pub struct TubeStats {
     pub name: TubeName,
+    /// Ready jobs with a priority below 1024.
     pub current_jobs_urgent: i64,
     pub current_jobs_ready: i64,
     pub current_jobs_reserved: i64,
     pub current_jobs_delayed: i64,
     pub current_jobs_buried: i64,
+    /// Jobs created since the server started.
     pub total_jobs: i64,
+    /// Connections that put jobs into this tube.
     pub current_using: i64,
+    /// Connections that wait for a job in a `reserve` command.
     pub current_waiting: i64,
+    /// Connections that reserve jobs from this tube.
     pub current_watching: i64,
+    /// The length of the pause, in seconds.
     pub pause: i64,
     pub cmd_delete: i64,
     pub cmd_pause_tube: i64,
+    /// Seconds until the pause ends.
     pub pause_time_left: i64,
 }
 

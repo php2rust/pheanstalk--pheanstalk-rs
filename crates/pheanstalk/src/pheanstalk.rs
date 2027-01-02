@@ -35,8 +35,9 @@ fn run<C: Interpret>(
 macro_rules! static_factory {
     ($name:ident) => {
         impl $name {
-            /// `create()`: a client over a [`SocketFactory`] that detects
-            /// its implementation.
+            /// `create()`: a client over a [`SocketFactory`] that detects its
+            /// implementation. It connects at the first command. Each timeout
+            /// is 10 seconds when it is `None`.
             #[must_use]
             pub fn create(
                 host: &str,
