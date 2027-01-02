@@ -14,6 +14,11 @@ client of the [beanstalkd](https://beanstalkd.github.io/) work queue.
 [Source](https://github.com/php2rust/pheanstalk--pheanstalk-rs/tree/main/crates/pheanstalk) ·
 [Original PHP package](https://github.com/pheanstalk/pheanstalk)
 
+```toml
+[dependencies]
+php2rs-pheanstalk-pheanstalk = "0.1.0"
+```
+
 - [What is ported, with an example](docs/port.md)
 - [The differences from PHP](docs/differences.md)
 
